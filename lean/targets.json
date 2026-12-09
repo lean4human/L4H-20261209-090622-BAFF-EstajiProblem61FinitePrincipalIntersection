@@ -24,6 +24,30 @@
           "value": "Estaji 的定理 5.3 说明取 $z$-闭包保持 $n$-吸收性。本题问一个 $n$-吸收 $z$-理想与有限个主理想的交，能否表示不满足零点集条件的 $n$-吸收理想。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one gives primeness of a proper ideal. At k=0 the indexed infimum is the top ideal, so the asserted equality gives I=Q and violates the non-z hypothesis. When X is empty, its function ring has no proper ideal, so the premise rules out that case.",
+        "correspondence": {
+          "conclusion": "For every such n, X and I, the affirmative statement requires a finite family of generators and an n-absorbing z-ideal Q of the same function ring with I exactly equal to Q intersected with all the generated principal ideals.",
+          "correspondence": "The universal binders are followed by the two conditions on I and then the existential binders for k, Q and the generators. Fin k indexes the principal spans. The meet with their indexed infimum gives the equality in the manuscript.",
+          "definitions": "C(X) is the ring of continuous real-valued functions. The zero set of g consists of points where g vanishes. A z-ideal contains every f whose zero set contains that of a member g. Absorption requires properness and permits deletion of one factor from a product of n+1 factors in the ideal.",
+          "hypotheses": "The target takes positive n, a Hausdorff completely regular space, and an arbitrary ideal I of C(X, ℝ) with n-absorption and failure of the z-ideal property. The supplied properness of I and the required properness of Q both come from IsNAbsorbing.",
+          "reviewer": "site-review-gZgg6IEl1FkdgCykFqJM-A3SFFrQJPLem7jCtYcVBUU",
+          "scope": "The registered proposition renders the yes-or-no sentence of Problem 6.1. The following request for a simplest counterexample gives no ordering on examples and lies outside the registered proposition. The source credits Estaji with the question and the publication cites TrureTuring for the later refutation.",
+          "source_statement": "Ali Akbar Estaji asks in the first sentence of Problem 6.1 whether, at an arbitrary positive order n, every n-absorbing non-z ideal of C(X) has the stated finite intersection representation. Section 2 supplies the standing convention on X and Section 5 uses arbitrary fixed n ≥ 1."
+        },
+        "dependencies": "The frozen Target imports Mathlib for continuous maps, separation classes, ideal lattices and finite products. Its three predicates are defined within Target. The candidate disproof depends on the fixed TrureTuring result anchored at line 216 of the cited module.",
+        "domains": "Orders are positive natural numbers. The space carrier X is taken in Lean Type, with its topology and the two Tychonoff class hypotheses. The usual real line belongs to this universe and suffices for the full negative answer. All ideals and generators are in the same C(X, ℝ).",
+        "evidence": {
+          "audit_sha256": "019aa1a3a9979afb37b2209296b11a07d8bcb5a7f31cb124b719b44e0a72cfbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4509b934e747049f80999a6464b0d883384303db8b59c978c558f08f886336ee"
+        },
+        "nonvacuity": "The usual real line with its standard topology admits the prime ideal in the pinned TrureTuring proof. It contains a flat function vanishing only at zero and omits the absolute-value function with the same zero set. The same ideal satisfies n-absorption at every positive order.",
+        "preparer": "site-publication-72f6e6e8a631ba16552f4206f28286314c228d3f",
+        "reviewer": "site-review-gZgg6IEl1FkdgCykFqJM-A3SFFrQJPLem7jCtYcVBUU",
+        "source_sha256": "01383e330b18b7856f58d47d3dd72b3ddb42f1bb4270a7825b14f7503adfd52a",
+        "target_digest": "29b51582c460f65f17a3d8ea2c09c0ed4dff0b0d416a7b59fe553cd3485df530"
+      },
       "source": {
         "authors": [
           "Ali Akbar Estaji"
@@ -34,7 +58,7 @@
         "revision": "72f6e6e8a631ba16552f4206f28286314c228d3f",
         "sha256": "01383e330b18b7856f58d47d3dd72b3ddb42f1bb4270a7825b14f7503adfd52a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "29b51582c460f65f17a3d8ea2c09c0ed4dff0b0d416a7b59fe553cd3485df530"
     }
   }
