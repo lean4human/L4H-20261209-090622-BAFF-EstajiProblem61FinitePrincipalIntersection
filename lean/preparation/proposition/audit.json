@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes n=0 and admits n=1. An empty carrier gives the trivial function ring, whose sole ideal fails the properness condition.",
+      "clause": "positive-order-and-tychonoff-domain",
+      "conclusion": "All later choices of Q and generators are made inside the function ring of the input space, using the input absorption order.",
+      "definitions": "The T2Space and CompletelyRegularSpace hypotheses express Hausdorffness and complete regularity. ContinuousMap X ℝ is C(X) with pointwise ring operations.",
+      "dependencies": "The carrier and order binders use Lean Type and Nat. Mathlib supplies TopologicalSpace, T2Space, CompletelyRegularSpace and C(X, ℝ).",
+      "hypotheses": "The positive-order guard states n≥1. The explicit TopologicalSpace instance fixes the same topology used by both separation classes and C(X, ℝ).",
+      "nonvacuity": "With the usual topology on ℝ and n=1, the pinned non-z prime ideal satisfies both hypotheses on I and tests the representation conclusion.",
+      "quantifiers": "For every natural n with 0<n and for each small carrier X with a Tychonoff topology, the claim ranges over every ideal of its continuous real-valued function ring.",
+      "scope_and_credit": "Estaji supplies the setting in §1 and §2 and uses every fixed positive order in Corollary 5.5. The Type binder specifies the Lean universe, which contains the real-line counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the tuple has two entries and the retained singleton product belongs to the ideal, giving the usual prime-ideal test with properness.",
+      "clause": "proper-n-absorption",
+      "conclusion": "The remaining n entries multiply to an element of I for some choice of j. This predicate is used on I and on Q at the very same n.",
+      "definitions": "The inequality I ≠ ⊤ implements properness. For each j, Fin.succAbove enumerates precisely the n index positions apart from j.",
+      "dependencies": "Fin, Fin.succAbove and the product over a finite type express the omitted product. The ideal membership and top ideal come from Mathlib.",
+      "hypotheses": "The predicate takes a commutative ring ideal. If the whole product is in I, the existential omission condition must hold for that tuple.",
+      "nonvacuity": "Any proper prime ideal satisfies this predicate for positive n. Primeness gives one factor in the ideal and at least one other position is available to omit.",
+      "quantifiers": "Every tuple of n+1 elements may be tested. For each tuple with product in the ideal, the omitted index j may depend on the tuple.",
+      "scope_and_credit": "Section 1 of Estaji's paper gives the proper-ideal definition with a product of some n of the n+1 elements. The frozen predicate implements that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of zero sets gives inclusion and thus forces membership to transfer. The top ideal satisfies the closure predicate and is excluded from the desired Q by properness.",
+      "clause": "zero-set-and-z-ideal",
+      "conclusion": "The predicate demands f ∈ Q under those premises. Its negation for I expresses the failure of zero-set control of membership in I.",
+      "definitions": "The set comprehension evaluates the function at x and tests equality with zero. The subset direction propagates membership to functions with larger zero sets.",
+      "dependencies": "The frozen definitions use continuous map evaluation, a set comprehension, set inclusion and ideal membership. They require no separate z-ideal library.",
+      "hypotheses": "The two premises are g ∈ Q and Z(g) ⊆ Z(f). For Q in the representation, its properness is supplied separately by n-absorption.",
+      "nonvacuity": "The kernel of evaluation at zero on the real line has the z-ideal property. The prime ideal in the disproof fails it on a pair with equal zero sets.",
+      "quantifiers": "For every pair g and f of continuous functions on the same X, the implication applies to a member g and the comparison function f.",
+      "scope_and_credit": "The source defines zero sets in §2 on page 2 and defines z-ideals on page 3. The letters used for the member and comparison function are interchanged relative to the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An ideal I already satisfying the z-ideal condition lies outside the source question. The top ideal fails the properness clause.",
+      "clause": "forward-representation-question",
+      "conclusion": "The affirmative proposition supplies witnesses for the displayed intersection when both premises hold. A counterexample refutes this forward implication.",
+      "definitions": "The two predicates on I are proper n-absorption and the logical negation of the zero-set membership condition.",
+      "dependencies": "The implication uses EstajiProblem61.IsNAbsorbing and EstajiProblem61.IsZIdeal from the same frozen Lean file.",
+      "hypotheses": "The input ideal I must satisfy both clauses. Either failed premise suffices for the forward implication, which reflects the restricted class in the question.",
+      "nonvacuity": "The non-z prime ideal in C(ℝ, ℝ) obtained by prime separation makes both premises true and gives a genuine obstruction to the existential conclusion.",
+      "quantifiers": "The given n, X and I precede the implication. Both the number of principal factors and the ideal Q can depend on those universal inputs.",
+      "scope_and_credit": "The first sentence of Problem 6.1 gives the direction from a non-z n-absorbing ideal to a representation. The later TrureTuring theorem refutes that direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole ring cannot be Q because it is not proper. A choice Q=I contradicts the z-ideal conjunct when the hypothesis on I holds.",
+      "clause": "same-order-z-ideal",
+      "conclusion": "Both properties are obligations for Q itself. The equality also makes I a subideal of Q.",
+      "definitions": "Q is a ring ideal, with n-absorption supplying properness and IsZIdeal requiring the upward closure condition on its members’ zero sets.",
+      "dependencies": "The Q conjuncts reuse the same frozen definitions of absorption and z-ideal that classify the input I.",
+      "hypotheses": "The order of absorption is the universally fixed n. The existential quantifier over Q ranges over all ideals of C(X, ℝ) with the two required properties.",
+      "nonvacuity": "On ℝ, the ideal of functions vanishing at zero is both prime and a z-ideal. It satisfies the two predicates on Q at every positive n.",
+      "quantifiers": "For each admissible I the representation must supply an ideal Q of the same ring. The same Q serves both conjuncts and the intersection equality.",
+      "scope_and_credit": "Estaji requires an n-absorbing z-ideal in Problem 6.1. TrureTuring's real-line example rules out the equality for every z-ideal Q, which includes each admissible n-absorbing Q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=0 the indexed infimum is top and the equality would imply I=Q, contradicting the non-z premise. Thus every successful witness has positive k.",
+      "clause": "finite-principal-intersection-equality",
+      "conclusion": "The equality requires both inclusions between I and the intersection. It is stronger than containment in all the displayed ideals.",
+      "definitions": "The singleton span is the principal ideal generated by f i. The indexed infimum intersects those spans and the binary meet intersects the result with Q.",
+      "dependencies": "Mathlib supplies Fin, Ideal.span and the complete lattice of ideals. The meet and infimum interpret the two kinds of intersection in the displayed formula.",
+      "hypotheses": "The generators are arbitrary continuous real-valued functions on X. Problem 6.1 places the absorption requirement on I and Q and allows arbitrary principal factors.",
+      "nonvacuity": "At k=1 the right side is Q intersected with one principal ideal. At larger k repeated generators are allowed and preserve the intersection.",
+      "quantifiers": "The natural k is chosen with Q and the witness f lists one generator for each index of Fin k. Every finite family admits such an indexing.",
+      "scope_and_credit": "Problem 6.1 asks for equality with I. Problems 6.2 and 6.3 instead fix Q and generators and ask for a criterion for the z-closure of their intersection to equal Q.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4509b934e747049f80999a6464b0d883384303db8b59c978c558f08f886336ee",
+  "repository": "lean4human/L4H-20261209-090622-BAFF-EstajiProblem61FinitePrincipalIntersection",
+  "reviewer_operation": "site-review-gZgg6IEl1FkdgCykFqJM-A3SFFrQJPLem7jCtYcVBUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of §6 Problem 6.1 asks if every n-absorbing non-z ideal is an intersection of an n-absorbing z-ideal and finitely many principal ideals in C(X). Sections 1 and 2 give the ring, properness, absorption and zero-set definitions. The paper uses arbitrary positive n, and Corollary 5.5 and Proposition 5.7 explicitly use n≥1. The frozen manuscript and target place n, X and I before the representation witnesses, impose the two required properties on I and on Q, and require ideal equality over a finite family in the same ring. An empty family gives I=Q and cannot witness the equality for a non-z ideal, so the positive-size reading has the same truth value. The quantifier over X uses Lean Type and includes the real-line counterexample. The registration expressly covers the opening yes-or-no sentence. The next sentence asks for a simplest counterexample and specifies no minimality criterion. Problems 6.2 and 6.3 separately concern a z-closure equality.",
+  "source_digest": "01383e330b18b7856f58d47d3dd72b3ddb42f1bb4270a7825b14f7503adfd52a",
+  "target_id": "proposition"
+}

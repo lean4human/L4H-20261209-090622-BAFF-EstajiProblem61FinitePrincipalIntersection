@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer, let $X$ be a Tychonoff space, and let $C(X)=C(X,\\mathbb R)$ be its ring of continuous real-valued functions.",
+      "id": "positive-order-and-tychonoff-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ∀ (X : Type) [TopologicalSpace X] [T2Space X] [CompletelyRegularSpace X]\n        (I : Ideal C(X, ℝ)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n$-absorbing ideal $J$ is proper and has the property that if $a_1\\cdots a_{n+1}\\in J$, then for at least one $j$ the product of all $a_i$ with $i\\ne j$ belongs to $J$.",
+      "id": "proper-n-absorption",
+      "lean_fragment": "I ≠ ⊤ ∧\n    ∀ a : Fin (n + 1) → R, (∏ i, a i) ∈ I →\n      ∃ j : Fin (n + 1), (∏ i : Fin n, a (j.succAbove i)) ∈ I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Z(g)=\\{x\\in X:g(x)=0\\}$. An ideal $J$ is a $z$-ideal if for all $f,g\\in C(X)$, $g\\in J$ and $Z(g)\\subseteq Z(f)$ imply $f\\in J$.",
+      "id": "zero-set-and-z-ideal",
+      "lean_fragment": "def EstajiProblem61.zeroSet {X : Type*} [TopologicalSpace X] (f : C(X, ℝ)) : Set X :=\n  {x | f x = 0}\n\n/-- Membership in a z-ideal is preserved on enlarging the zero set. -/\ndef EstajiProblem61.IsZIdeal {X : Type*} [TopologicalSpace X] (Q : Ideal C(X, ℝ)) : Prop :=\n  ∀ ⦃g f : C(X, ℝ)⦄, g ∈ Q → EstajiProblem61.zeroSet g ⊆ EstajiProblem61.zeroSet f → f ∈ Q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every $n$-absorbing ideal $I$ of $C(X)$ that fails to be a $z$-ideal of the form",
+      "id": "forward-representation-question",
+      "lean_fragment": "EstajiProblem61.IsNAbsorbing I n → ¬ EstajiProblem61.IsZIdeal I →\n        ∃ (k : ℕ) (Q : Ideal C(X, ℝ)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $Q$ is an $n$-absorbing $z$-ideal of $C(X)$",
+      "id": "same-order-z-ideal",
+      "lean_fragment": "∃ (k : ℕ) (Q : Ideal C(X, ℝ)),\n          EstajiProblem61.IsNAbsorbing Q n ∧ EstajiProblem61.IsZIdeal Q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I=Q\\cap\\bigcap_{i=1}^{k}(f_i),\n$$\nwhere $Q$ is an $n$-absorbing $z$-ideal of $C(X)$ and $f_1,\\ldots,f_k$ is a finite family in $C(X)$?",
+      "id": "finite-principal-intersection-equality",
+      "lean_fragment": "∃ f : Fin k → C(X, ℝ), I = Q ⊓ ⨅ i, Ideal.span ({f i} : Set C(X, ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72f6e6e8a631ba16552f4206f28286314c228d3f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the opening yes-or-no question at every positive order, with Q at that same order and an exact finite-intersection equality.",
+      "credit": "Ali Akbar Estaji posed Problem 6.1 in arXiv:2611.26977v1. TrureTuring later constructs one prime ideal of C(ℝ, ℝ) that gives a negative answer at every positive order.",
+      "motivation": "Estaji’s Theorem 5.3 shows that z-closure preserves n-absorption. Problem 6.1 asks whether a finite intersection with principal ideals represents every n-absorbing ideal that fails the zero-set condition.",
+      "statement": "Let $n\\ge 1$ be an integer, let $X$ be a Tychonoff space, and let $C(X)=C(X,\\mathbb R)$ be its ring of continuous real-valued functions. Is every $n$-absorbing ideal $I$ of $C(X)$ that fails to be a $z$-ideal of the form\n$$\nI=Q\\cap\\bigcap_{i=1}^{k}(f_i),\n$$\nwhere $Q$ is an $n$-absorbing $z$-ideal of $C(X)$ and $f_1,\\ldots,f_k$ is a finite family in $C(X)$?",
+      "title": "Estaji’s Problem 6.1 on finite principal-ideal representations of non-z n-absorbing ideals"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化首句的是非问题，对全部正阶数要求同阶的 Q、有限个生成元及理想相等。",
+      "credit": "Ali Akbar Estaji 在 arXiv:2611.26977v1 提出问题 6.1。TrureTuring 在通常实直线的连续实值函数环上构造同一个素理想，对所有正阶数给出否证。",
+      "motivation": "Estaji 的定理 5.3 证明取 z-闭包保持 n-吸收性。问题 6.1 追问有限个主理想与一个 n-吸收 z-理想的交能否表示任意非 z 的 n-吸收理想。",
+      "statement": "任取正整数 $n$ 和 Tychonoff 空间 $X$，记 $C(X)=C(X,\\mathbb R)$ 为其连续实值函数环。$C(X)$ 中每个非 $z$ 的 $n$-吸收理想 $I$ 是否都可写成\n$$\nI=Q\\cap\\bigcap_{i=1}^{k}(f_i),\n$$\n其中 $Q$ 是 $C(X)$ 的 $n$-吸收 $z$-理想，且 $f_1,\\ldots,f_k$ 是 $C(X)$ 中的有限函数族？",
+      "title": "Estaji 关于非 z 的 n-吸收理想有限交表示的问题 6.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090622-BAFF-EstajiProblem61FinitePrincipalIntersection",
+  "review_scope": {
+    "boundary_cases": "Order one gives primeness of a proper ideal. At k=0 the indexed infimum is the top ideal, so the asserted equality gives I=Q and violates the non-z hypothesis. When X is empty, its function ring has no proper ideal, so the premise rules out that case.",
+    "correspondence": {
+      "conclusion": "For every such n, X and I, the affirmative statement requires a finite family of generators and an n-absorbing z-ideal Q of the same function ring with I exactly equal to Q intersected with all the generated principal ideals.",
+      "correspondence": "The universal binders are followed by the two conditions on I and then the existential binders for k, Q and the generators. Fin k indexes the principal spans. The meet with their indexed infimum gives the equality in the manuscript.",
+      "definitions": "C(X) is the ring of continuous real-valued functions. The zero set of g consists of points where g vanishes. A z-ideal contains every f whose zero set contains that of a member g. Absorption requires properness and permits deletion of one factor from a product of n+1 factors in the ideal.",
+      "hypotheses": "The target takes positive n, a Hausdorff completely regular space, and an arbitrary ideal I of C(X, ℝ) with n-absorption and failure of the z-ideal property. The supplied properness of I and the required properness of Q both come from IsNAbsorbing.",
+      "reviewer": "site-review-gZgg6IEl1FkdgCykFqJM-A3SFFrQJPLem7jCtYcVBUU",
+      "scope": "The registered proposition renders the yes-or-no sentence of Problem 6.1. The following request for a simplest counterexample gives no ordering on examples and lies outside the registered proposition. The source credits Estaji with the question and the publication cites TrureTuring for the later refutation.",
+      "source_statement": "Ali Akbar Estaji asks in the first sentence of Problem 6.1 whether, at an arbitrary positive order n, every n-absorbing non-z ideal of C(X) has the stated finite intersection representation. Section 2 supplies the standing convention on X and Section 5 uses arbitrary fixed n ≥ 1."
+    },
+    "dependencies": "The frozen Target imports Mathlib for continuous maps, separation classes, ideal lattices and finite products. Its three predicates are defined within Target. The candidate disproof depends on the fixed TrureTuring result anchored at line 216 of the cited module.",
+    "domains": "Orders are positive natural numbers. The space carrier X is taken in Lean Type, with its topology and the two Tychonoff class hypotheses. The usual real line belongs to this universe and suffices for the full negative answer. All ideals and generators are in the same C(X, ℝ).",
+    "nonvacuity": "The usual real line with its standard topology admits the prime ideal in the pinned TrureTuring proof. It contains a flat function vanishing only at zero and omits the absolute-value function with the same zero set. The same ideal satisfies n-absorption at every positive order.",
+    "preparer": "site-publication-72f6e6e8a631ba16552f4206f28286314c228d3f",
+    "reviewer": "site-review-gZgg6IEl1FkdgCykFqJM-A3SFFrQJPLem7jCtYcVBUU",
+    "source_sha256": "01383e330b18b7856f58d47d3dd72b3ddb42f1bb4270a7825b14f7503adfd52a",
+    "target_digest": "29b51582c460f65f17a3d8ea2c09c0ed4dff0b0d416a7b59fe553cd3485df530"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Akbar Estaji"
+    ],
+    "locator": "§6, Problem 6.1, printed and PDF p. 10, opening yes-or-no question. The next sentence asks for a simplest counterexample. See §1, p. 1, and §2, pp. 2–3, for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Ali Akbar Estaji posed Problem 6.1 in arXiv:2611.26977v1. TrureTuring (The Omega Institute) formalized the refutation in D5.S3.Arith.PrimeIdeals.EstajiProblem61Refutation.result at 837f9c718ae0607cf45876459311ba4677717d22. The proof uses a single prime ideal of the ring of continuous real-valued functions on the usual real line for all positive absorption orders.",
+    "revision": "72f6e6e8a631ba16552f4206f28286314c228d3f",
+    "sha256": "01383e330b18b7856f58d47d3dd72b3ddb42f1bb4270a7825b14f7503adfd52a"
+  },
+  "source_digest": "01383e330b18b7856f58d47d3dd72b3ddb42f1bb4270a7825b14f7503adfd52a",
+  "sources": {
+    "README.md": {
+      "sha256": "01383e330b18b7856f58d47d3dd72b3ddb42f1bb4270a7825b14f7503adfd52a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\n/-- The zero set of a continuous real-valued function. -/\ndef EstajiProblem61.zeroSet {X : Type*} [TopologicalSpace X] (f : C(X, ℝ)) : Set X :=\n  {x | f x = 0}\n\n/-- Membership in a z-ideal is preserved on enlarging the zero set. -/\ndef EstajiProblem61.IsZIdeal {X : Type*} [TopologicalSpace X] (Q : Ideal C(X, ℝ)) : Prop :=\n  ∀ ⦃g f : C(X, ℝ)⦄, g ∈ Q → EstajiProblem61.zeroSet g ⊆ EstajiProblem61.zeroSet f → f ∈ Q\n\n/-- A proper ideal is n-absorbing if one factor can be omitted from each\nproduct of n + 1 factors in the ideal while preserving membership. -/\ndef EstajiProblem61.IsNAbsorbing {R : Type*} [CommRing R] (I : Ideal R) (n : ℕ) : Prop :=\n  I ≠ ⊤ ∧\n    ∀ a : Fin (n + 1) → R, (∏ i, a i) ∈ I →\n      ∃ j : Fin (n + 1), (∏ i : Fin n, a (j.succAbove i)) ∈ I\n\n/-- The universal representation in Estaji's Problem 6.1, for every positive order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ (X : Type) [TopologicalSpace X] [T2Space X] [CompletelyRegularSpace X]\n        (I : Ideal C(X, ℝ)),\n      EstajiProblem61.IsNAbsorbing I n → ¬ EstajiProblem61.IsZIdeal I →\n        ∃ (k : ℕ) (Q : Ideal C(X, ℝ)),\n          EstajiProblem61.IsNAbsorbing Q n ∧ EstajiProblem61.IsZIdeal Q ∧\n            ∃ f : Fin k → C(X, ℝ), I = Q ⊓ ⨅ i, Ideal.span ({f i} : Set C(X, ℝ))\n",
+    "state": "preparing",
+    "target_digest": "29b51582c460f65f17a3d8ea2c09c0ed4dff0b0d416a7b59fe553cd3485df530"
+  },
+  "target_id": "proposition"
+}
